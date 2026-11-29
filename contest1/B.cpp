@@ -12,7 +12,7 @@ int main() {
     int n;
     std::cin >> n;
     std::vector<long double> pref(n + 1);
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; ++i) {
         long double x;
         std::cin >> x;
         pref[i + 1] = pref[i] + std::log(x);
