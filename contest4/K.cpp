@@ -57,12 +57,12 @@ int main() {
   std::vector<Fenv> go;
   Fenv t(1);
   go.push_back(t);
-  for (int i = 1; i < m; i++) {
+  for (int i = 1; i < m; ++i) {
     int r = i;
     int l = i - (i & (-i)) + 1;
     //  [l, r]
     int cnt = 0;
-    for (int j = l; j <= r; j++) {
+    for (int j = l; j <= r; ++j) {
       for (auto [x, y, w] : by_x[j]) {
         cnt++;
         by_int[i].emplace_back(y, w);
@@ -70,7 +70,7 @@ int main() {
     }
     std::sort(by_int[i].begin(), by_int[i].end());
     Fenv temp(cnt);
-    for (int j = 0; j < (int)(by_int[i].size()); j++) {
+    for (int j = 0; j < (int)(by_int[i].size()); ++j) {
       temp.Upd(j + 1, by_int[i][j].second);
     }
     go.push_back(std::move(temp));
