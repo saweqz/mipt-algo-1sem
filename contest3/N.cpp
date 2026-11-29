@@ -20,7 +20,7 @@ int main() {
   };
   add(1, n);
   std::vector<std::pair<int, int>> where(q + 1, {-1, -1});
-  for (int we = 1; we <= q; we++) {
+  for (int we = 1; we <= q; ++we) {
     int x;
     std::cin >> x;
     if (x < 0) {
