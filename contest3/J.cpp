@@ -71,7 +71,7 @@ int main() {
   int q;
   std::cin >> q;
   Heap h;
-  for (int we = 0; we < q; we++) {
+  for (int we = 0; we < q; ++we) {
     std::string s;
     std::cin >> s;
     if (s == "insert") {
