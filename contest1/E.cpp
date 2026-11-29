@@ -32,7 +32,7 @@ int main() {
         }
         int ans = std::max(a[0] + x, b[0]);
         int where = 0;
-        for (int i = std::left; i <= std::right; i++) {
+        for (int i = std::left; i <= std::right; ++i) {
             if (i >= 0 && i < n) {
                 int temp = std::max(a[i] + x, b[i]);
                 if (temp < ans) {
