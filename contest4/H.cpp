@@ -99,7 +99,7 @@ signed main() {
   std::cin >> n;
   std::vector<std::tuple<int, int, int, int>> a(n);
   std::vector<int> ch;
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     int x1;
     int y1;
     int x2;
@@ -114,7 +114,7 @@ signed main() {
   // сжимаем y
   int m = ch.size() - 1;
   std::vector<Ll> cnt(m);
-  for (int i = 0; i < m; i++) {
+  for (int i = 0; i < m; ++i) {
     cnt[i] = ch[i + 1] - ch[i];
   }
   // так как нам важно хранить разницу между Y, после сжатия строим до так
