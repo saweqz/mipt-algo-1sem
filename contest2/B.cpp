@@ -14,17 +14,17 @@ int Quickselect(std::vector<int>& a, int k, int l, int r) {
     std::vector<int> less;
     std::vector<int> more;
     std::vector<int> equal;
-    for (int i = l; i <= r; i++) {
+    for (int i = l; i <= r; ++i) {
         if (a[i] < a[pivot]) {
             less.push_back(a[i]);
         }
     }
-    for (int i = l; i <= r; i++) {
+    for (int i = l; i <= r; ++i) {
         if (a[i] > a[pivot]) {
             more.push_back(a[i]);
         }
     }
-    for (int i = l; i <= r; i++) {
+    for (int i = l; i <= r; ++i) {
         if (a[i] == a[pivot]) {
             equal.push_back(a[i]);
         }
@@ -60,7 +60,7 @@ int main() {
     std::cin >> n >> k;
     std::vector<int> a(n);
     std::cin >> a[0] >> a[1];
-    for (int i = 2; i < n; i++) {
+    for (int i = 2; i < n; ++i) {
         a[i] = (a[i - 1] * cConst1 + a[i - 2] * cConst2) % (cMod);
     }
     std::cout << Quickselect(a, k, 0, n - 1) << '\n';
