@@ -20,7 +20,7 @@ int main() {
   std::cin >> n;
   std::deque<int> left;
   std::deque<int> right;
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     std::string s;
     std::cin >> s;
     if (s == "+") {
