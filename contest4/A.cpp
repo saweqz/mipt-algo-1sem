@@ -26,16 +26,16 @@ int main() {
     std::cin >> x;
   }
   lg.assign(n + 1, 0);
-  for (int i = 2; i <= n; i++) {
+  for (int i = 2; i <= n; ++i) {
     lg[i] = lg[i / 2] + 1;
   }
   int levels = lg[n] + 1;
   sparse.assign(levels, std::vector<int>(n));
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     sparse[0][i] = i;
   }
-  for (int k = 1; k < levels; k++) {
-    for (int i = 0; i + (1 << k) <= n; i++) {
+  for (int k = 1; k < levels; ++k) {
+    for (int i = 0; i + (1 << k) <= n; ++i) {
       sparse[k][i] =
           BetterIdx(sparse[k - 1][i], sparse[k - 1][i + (1 << (k - 1))]);
     }
