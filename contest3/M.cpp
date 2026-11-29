@@ -45,7 +45,7 @@ struct Heap {
   }
   void Merge(int v, std::vector<int>& t) {
     int pr = -1;
-    for (int k = 0; k < cLog; k++) {
+    for (int k = 0; k < cLog; ++k) {
       int al[3];
       int cnt = 0;
       if (root[v][k] != 0) {
@@ -71,7 +71,7 @@ struct Heap {
       }
     }
     mi[v] = 0;
-    for (int k = 0; k < cLog; k++) {
+    for (int k = 0; k < cLog; ++k) {
       if (root[v][k] != 0) {
         par[root[v][k]] = 0;
         where[root[v][k]] = v;
@@ -89,7 +89,7 @@ struct Heap {
     deg[cu] = 0;
     par[cu] = child[cu] = sib[cu] = 0;
     id_to_v[index] = cu;
-    for (int i = 0; i < cLog; i++) {
+    for (int i = 0; i < cLog; ++i) {
       temp[i] = 0;
     }
     temp[0] = cu;
@@ -98,7 +98,7 @@ struct Heap {
   int Getmi(int a) { return key[mi[a]]; }
   void RemoveRoot(int h, int cu) {
     root[h][deg[cu]] = 0;
-    for (int i = 0; i < cLog; i++) {
+    for (int i = 0; i < cLog; ++i) {
       temp[i] = 0;
     }
     int t = child[cu];
@@ -114,7 +114,7 @@ struct Heap {
       return;
     }
     Merge(b, root[a]);
-    for (int i = 0; i < cLog; i++) {
+    for (int i = 0; i < cLog; ++i) {
       root[a][i] = 0;
     }
     mi[a] = 0;
@@ -146,7 +146,7 @@ int main() {
   std::cin >> n >> q;
   Heap h(n, q);
   int cnt = 0;
-  for (int we = 1; we <= q; we++) {
+  for (int we = 1; we <= q; ++we) {
     int ty;
     std::cin >> ty;
     if (ty == 0) {
