@@ -15,7 +15,7 @@ int main() {
     int n = s.size();
     int m = t.size();
     std::vector<int> wh(n);
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; ++i) {
         int pos;
         std::cin >> pos;
         wh[pos - 1] = i + 1;
@@ -25,7 +25,7 @@ int main() {
     while (r - l > 1) {
         int mid = (l + r) / 2;
         int j = 0;
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < n; ++i) {
             if (j == m) {
                 break;
             }
