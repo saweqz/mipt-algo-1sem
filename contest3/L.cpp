@@ -72,7 +72,7 @@ int main() {
   Heap hma;  //-x
   int cnt = 0;
   std::vector<int> alive(q, 1);
-  for (int we = 0; we < q; we++) {
+  for (int we = 0; we < q; ++we) {
     int ty;
     std::cin >> ty;
     if (ty == 0) {
